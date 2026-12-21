@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Saffron & Co. – Order Food Online</title>
+<style>
+:root{
+  --ink:#1f2a24; --paper:#fbf8f3; --card:#ffffff; --green:#1f5e46; --green-d:#154432;
+  --saffron:#f0a21a; --chili:#c8402d; --line:#e6e0d4; --muted:#6b7a72;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"Trebuchet MS","Segoe UI",system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.5}
+h1,h2,h3,.logo{font-family:Georgia,"Times New Roman",serif;letter-spacing:-.01em}
+button{font:inherit;cursor:pointer;border:0}
+:focus-visible{outline:3px solid var(--saffron);outline-offset:2px}
+.hidden{display:none!important}
+
+/* Login */
+#login{min-height:100vh;display:grid;grid-template-columns:1.1fr 1fr}
+.login-art{background:linear-gradient(160deg,rgba(21,68,50,.88),rgba(21,68,50,.7)),url("https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1200&q=70") center/cover var(--green);
+  color:#fff;padding:48px;display:flex;flex-direction:column;justify-content:flex-end}
+.login-art h1{font-size:clamp(2.2rem,5vw,3.6rem);line-height:1.05;max-width:12ch}
+.login-art p{margin-top:14px;max-width:34ch;opacity:.9}
+.login-form{display:flex;align-items:center;justify-content:center;padding:32px}
+.login-form form{width:100%;max-width:360px}
+.login-form h2{font-size:1.9rem;margin-bottom:6px}
+.login-form p{color:var(--muted);margin-bottom:24px}
+label{display:block;font-weight:600;margin-bottom:6px;font-size:.95rem}
+input[type=text]{width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:10px;font:inherit;background:#fff}
+input[type=text]:focus{border-color:var(--green);outline:none}
+.err{color:var(--chili);font-size:.9rem;min-height:1.3em;margin:6px 0 14px}
+.btn{background:var(--green);color:#fff;padding:14px 22px;border-radius:10px;font-weight:700;width:100%;transition:background .15s}
+.btn:hover{background:var(--green-d)}
+.btn.saffron{background:var(--saffron);color:var(--ink)}
+.btn.saffron:hover{background:#e0940c}
+.btn[disabled]{opacity:.5;cursor:not-allowed}
+
+/* Header */
+header{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:1px solid var(--line)}
+.bar{max-width:1180px;margin:auto;padding:12px 20px;display:flex;align-items:center;gap:16px}
+.logo{font-size:1.5rem;font-weight:700;color:var(--green)}
+.logo span{color:var(--chili)}
+.spacer{flex:1}
+.hello{color:var(--muted);font-size:.95rem}
+.link{background:none;color:var(--green);font-weight:700;padding:8px}
+.cart-btn{background:var(--ink);color:#fff;padding:10px 18px;border-radius:999px;font-weight:700;display:flex;gap:8px;align-items:center}
+.cart-btn b{background:var(--saffron);color:var(--ink);border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;font-size:.85rem;padding:0 6px}
+
+/* Hero */
+.hero{max-width:1180px;margin:28px auto 0;padding:0 20px}
+.hero-in{background:var(--green);color:#fff;border-radius:22px;padding:clamp(28px,5vw,56px);display:grid;gap:14px;
+  background-image:radial-gradient(circle at 92% 20%,rgba(240,162,26,.35),transparent 40%)}
+.hero h1{font-size:clamp(1.9rem,4.5vw,3.1rem);line-height:1.1;max-width:18ch}
+.hero p{max-width:46ch;opacity:.92}
+.hero a{justify-self:start;background:var(--saffron);color:var(--ink);padding:12px 22px;border-radius:10px;font-weight:700;text-decoration:none}
+
+/* Menu */
+main{max-width:1180px;margin:auto;padding:36px 20px 80px}
+.tools{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-bottom:24px}
+.search{flex:1 1 260px;position:relative}
+.search input{padding-left:44px}
+.search svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);width:20px;height:20px;fill:none;stroke:var(--muted);stroke-width:2}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{background:#fff;border:2px solid var(--line);padding:8px 16px;border-radius:999px;font-weight:600;color:var(--ink)}
+.chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:22px}
+.dish{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
+.pic{aspect-ratio:4/3;background:linear-gradient(135deg,#f6e3b8,#f0c27a);display:grid;place-items:center;font-size:4rem;overflow:hidden}
+.pic img{width:100%;height:100%;object-fit:cover;display:block}
+.dish-b{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.dish h3{font-size:1.15rem}
+.dish p{color:var(--muted);font-size:.9rem;flex:1}
+.row{display:flex;justify-content:space-between;align-items:center;margin-top:10px}
+.price{font-weight:800;font-size:1.2rem;color:var(--green)}
+.add{background:var(--saffron);color:var(--ink);padding:9px 16px;border-radius:10px;font-weight:700}
+.add:hover{background:#e0940c}
+.add.pop{animation:pop .25s}
+@keyframes pop{50%{transform:scale(1.12)}}
+.empty{grid-column:1/-1;text-align:center;color:var(--muted);padding:48px 0}
+
+/* Cart drawer */
+.scrim{position:fixed;inset:0;background:rgba(0,0,0,.4);z-index:30}
+aside{position:fixed;top:0;right:0;bottom:0;width:min(420px,100%);background:#fff;z-index:40;display:flex;flex-direction:column;box-shadow:-8px 0 30px rgba(0,0,0,.15)}
+aside .head{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--line)}
+aside .head h2{font-size:1.4rem}
+.items{flex:1;overflow:auto;padding:8px 20px}
+.item{display:grid;grid-template-columns:48px 1fr auto;gap:12px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.item .em{width:48px;height:48px;border-radius:10px;background:#f6e3b8;overflow:hidden;display:grid;place-items:center}
+.item .em img{width:100%;height:100%;object-fit:cover;display:block}
+.pic.image-unavailable::after{content:"Image unavailable";font-size:.85rem;color:var(--muted)}
+.item small{color:var(--muted)}
+.qty{display:flex;align-items:center;gap:8px;margin-top:4px}
+.qty button{width:28px;height:28px;border-radius:8px;background:var(--paper);border:1px solid var(--line);font-weight:700}
+.rm{background:none;color:var(--chili);font-size:.85rem;font-weight:700}
+.foot{padding:18px 20px;border-top:1px solid var(--line);display:grid;gap:8px}
+.sum{display:flex;justify-content:space-between;color:var(--muted)}
+.sum.total{color:var(--ink);font-weight:800;font-size:1.3rem;margin:6px 0 8px}
+
+/* Checkout modal */
+.modal{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:20px;background:rgba(0,0,0,.5)}
+.sheet{background:#fff;border-radius:20px;padding:28px;width:min(460px,100%);max-height:90vh;overflow:auto}
+.sheet h2{font-size:1.6rem;margin-bottom:6px}
+.tick{width:64px;height:64px;border-radius:50%;background:var(--green);color:#fff;display:grid;place-items:center;font-size:2rem;margin-bottom:14px}
+.receipt{margin:16px 0;border-top:1px dashed var(--line);border-bottom:1px dashed var(--line);padding:12px 0;display:grid;gap:6px;font-size:.95rem}
+.receipt div{display:flex;justify-content:space-between;gap:12px}
+.receipt .t{font-weight:800;font-size:1.1rem}
+textarea{width:100%;padding:12px;border:2px solid var(--line);border-radius:10px;font:inherit;resize:vertical;margin-bottom:12px}
+
+@media(max-width:760px){
+  #login{grid-template-columns:1fr}
+  .login-art{min-height:240px;padding:28px}
+  .hello{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="login">
+  <div class="login-art">
+    <h1>Hot food, at your door.</h1>
+    <p>Pick your dishes, check your bill, and we'll have it on the way in minutes.</p>
+  </div>
+  <div class="login-form">
+    <form id="loginForm" novalidate>
+      <h2>Welcome to Saffron &amp; Co.</h2>
+      <p>Enter a username to start ordering.</p>
+      <label for="user">Username</label>
+      <input type="text" id="user" autocomplete="username" maxlength="20" placeholder="e.g. alex_22">
+      <div class="err" id="loginErr" role="alert"></div>
+      <button class="btn" id="startOrdering" type="submit">Start ordering</button>
+    </form>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app" class="hidden">
+  <header>
+    <div class="bar">
+      <div class="logo">Saffron <span>&amp;</span> Co.</div>
+      <div class="spacer"></div>
+      <span class="hello" id="hello"></span>
+      <button class="link" id="logout">Log out</button>
+      <button class="cart-btn" id="openCart" aria-label="Open cart">Cart <b id="count">0</b></button>
+    </div>
+  </header>
+
+  <div class="hero">
+    <div class="hero-in">
+      <h1 id="greet">What are you craving today?</h1>
+      <p>Fresh meals cooked to order. Free delivery on orders over $30.</p>
+      <a href="#menu">See the menu</a>
+    </div>
+  </div>
+
+  <main id="menu">
+    <div class="tools">
+      <div class="search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <input type="text" id="search" placeholder="Search dishes, e.g. pizza" aria-label="Search dishes">
+      </div>
+      <div class="chips" id="chips"></div>
+    </div>
+    <div class="grid" id="grid"></div>
+  </main>
+
+  <!-- Cart -->
+  <div class="scrim hidden" id="scrim"></div>
+  <aside class="hidden" id="cart" aria-label="Your cart">
+    <div class="head"><h2>Your order</h2><button class="link" id="closeCart">Close</button></div>
+    <div class="items" id="items"></div>
+    <div class="foot">
+      <div class="sum"><span>Subtotal</span><span id="sub">$0.00</span></div>
+      <div class="sum"><span>Delivery</span><span id="del">$0.00</span></div>
+      <div class="sum"><span>Tax (8%)</span><span id="tax">$0.00</span></div>
+      <div class="sum total"><span>Total</span><span id="tot">$0.00</span></div>
+      <button class="btn" id="checkout" disabled>Checkout</button>
+    </div>
+  </aside>
+</div>
+
+<!-- Checkout modal -->
+<div class="modal hidden" id="modal">
+  <div class="sheet" id="sheet"></div>
+</div>
+
+<script>
+const MENU = [
+  {id:1,name:"Margherita Pizza",cat:"Pizza",price:11.99,emoji:"🍕",desc:"Tomato, fresh mozzarella and basil on a thin crust.",img:"https://loremflickr.com/700/525/pizza,margherita?lock=101"},
+  {id:2,name:"Pepperoni Pizza",cat:"Pizza",price:13.49,emoji:"🍕",desc:"Spicy pepperoni, mozzarella and oregano.",img:"https://loremflickr.com/700/525/pizza,pepperoni?lock=102"},
+  {id:3,name:"Classic Cheeseburger",cat:"Burgers",price:10.99,emoji:"🍔",desc:"Beef patty, cheddar, pickles and house sauce.",img:"https://loremflickr.com/700/525/burger,cheeseburger?lock=103"},
+  {id:4,name:"Crispy Chicken Burger",cat:"Burgers",price:10.49,emoji:"🍔",desc:"Buttermilk-fried chicken, slaw and mayo.",img:"https://loremflickr.com/700/525/chicken,burger?lock=104"},
+  {id:5,name:"Chicken Biryani",cat:"Rice & Noodles",price:12.99,emoji:"🍛",desc:"Fragrant basmati rice with spiced chicken and raita.",img:"https://loremflickr.com/700/525/chicken,biryani?lock=105"},
+  {id:6,name:"Veg Hakka Noodles",cat:"Rice & Noodles",price:9.49,emoji:"🍜",desc:"Wok-tossed noodles with crunchy vegetables.",img:"https://loremflickr.com/700/525/vegetable,noodles?lock=106"},
+  {id:7,name:"Salmon Sushi Set",cat:"Sushi",price:15.99,emoji:"🍣",desc:"Eight pieces of nigiri and maki with soy and wasabi.",img:"https://loremflickr.com/700/525/salmon,sushi?lock=107"},
+  {id:8,name:"Chicken Tacos",cat:"Mexican",price:9.99,emoji:"🌮",desc:"Three soft tacos with grilled chicken, salsa and lime.",img:"https://loremflickr.com/700/525/chicken,tacos?lock=108"},
+  {id:9,name:"Caesar Salad",cat:"Healthy",price:8.99,emoji:"🥗",desc:"Romaine, parmesan, croutons and creamy dressing.",img:"https://loremflickr.com/700/525/caesar,salad?lock=109"},
+  {id:10,name:"Loaded Fries",cat:"Sides",price:6.49,emoji:"🍟",desc:"Crisp fries with cheese sauce and jalapeños.",img:"https://loremflickr.com/700/525/loaded,fries?lock=110"},
+  {id:11,name:"Chocolate Brownie",cat:"Dessert",price:5.49,emoji:"🍫",desc:"Warm fudge brownie with a dusting of cocoa.",img:"https://loremflickr.com/700/525/chocolate,brownie?lock=111"},
+  {id:12,name:"Mango Lassi",cat:"Drinks",price:4.29,emoji:"🥭",desc:"Chilled yogurt drink blended with ripe mango.",img:"https://loremflickr.com/700/525/mango,lassi?lock=112"}
+];
+const TAX = 0.08, FREE_DELIVERY = 30, DELIVERY_FEE = 3.99;
+
+const $ = id => document.getElementById(id);
+let user = "", cart = {}, activeCat = "All";
+const money = n => "$" + n.toFixed(2);
+const esc = s => s.replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+/* Login */
+function handleLogin(event) {
+  if (event) event.preventDefault();
+
+  const usernameInput = $("user");
+  const errorMessage = $("loginErr");
+  const username = usernameInput.value.trim();
+
+  if (username.length < 3) {
+    errorMessage.textContent = "Username must be at least 3 characters.";
+    usernameInput.focus();
+    return;
+  }
+
+  if (!/^[A-Za-z0-9_.-]+$/.test(username)) {
+    errorMessage.textContent = "Use only letters, numbers, dots, dashes or underscores.";
+    usernameInput.focus();
+    return;
+  }
+
+  user = username;
+  errorMessage.textContent = "";
+  $("login").classList.add("hidden");
+  $("app").classList.remove("hidden");
+  $("hello").textContent = "Hi, " + user;
+  $("greet").textContent = "Hungry, " + user + "? Let's fix that.";
+  window.scrollTo(0, 0);
+  render();
+}
+
+// Support both clicking the button and pressing Enter in the username field.
+$("loginForm").addEventListener("submit", handleLogin);
+$("startOrdering").addEventListener("click", function(event) {
+  event.preventDefault();
+  handleLogin(event);
+});
+$("logout").addEventListener("click", () => {
+  cart = {}; user = ""; $("user").value = ""; updateCart(); closeCart();
+  $("app").classList.add("hidden"); $("login").classList.remove("hidden");
+});
+
+/* Menu */
+const cats = ["All", ...new Set(MENU.map(m => m.cat))];
+function renderChips() {
+  $("chips").innerHTML = cats.map(c => `<button class="chip ${c === activeCat ? "on" : ""}" data-c="${c}">${c}</button>`).join("");
+}
+$("chips").addEventListener("click", e => {
+  const b = e.target.closest(".chip"); if (!b) return;
+  activeCat = b.dataset.c; render();
+});
+$("search").addEventListener("input", render);
+
+function render() {
+  renderChips();
+  const q = $("search").value.trim().toLowerCase();
+  const list = MENU.filter(m => (activeCat === "All" || m.cat === activeCat) &&
+    (!q || (m.name + " " + m.cat + " " + m.desc).toLowerCase().includes(q)));
+  $("grid").innerHTML = list.length ? list.map(m => `
+    <article class="dish">
+      <div class="pic"><img src="${m.img}" alt="${esc(m.name)}" loading="lazy" decoding="async" onerror="this.onerror=null;this.style.display='none';this.parentNode.classList.add('image-unavailable')"></div>
+      <div class="dish-b">
+        <h3>${esc(m.name)}</h3>
+        <p>${esc(m.desc)}</p>
+        <div class="row"><span class="price">${money(m.price)}</span>
+        <button class="add" data-id="${m.id}">Add to cart</button></div>
+      </div>
+    </article>`).join("") : `<div class="empty">No dishes match "${esc(q)}". Try a different word or choose All.</div>`;
+}
+$("grid").addEventListener("click", e => {
+  const b = e.target.closest(".add"); if (!b) return;
+  const id = +b.dataset.id; cart[id] = (cart[id] || 0) + 1;
+  b.classList.remove("pop"); void b.offsetWidth; b.classList.add("pop");
+  updateCart();
+});
+
+/* Cart */
+function totals() {
+  const sub = Object.entries(cart).reduce((s, [id, q]) => s + MENU.find(m => m.id == id).price * q, 0);
+  const del = sub === 0 ? 0 : sub >= FREE_DELIVERY ? 0 : DELIVERY_FEE;
+  const tax = sub * TAX;
+  return {sub, del, tax, total: sub + del + tax};
+}
+function updateCart() {
+  const n = Object.values(cart).reduce((a, b) => a + b, 0);
+  $("count").textContent = n;
+  const t = totals();
+  $("sub").textContent = money(t.sub);
+  $("del").textContent = t.sub >= FREE_DELIVERY ? "Free" : money(t.del);
+  $("tax").textContent = money(t.tax);
+  $("tot").textContent = money(t.total);
+  $("checkout").disabled = n === 0;
+  $("items").innerHTML = n === 0 ? `<div class="empty" style="padding:40px 0">Your cart is empty. Add a dish from the menu to begin.</div>` :
+    Object.entries(cart).map(([id, q]) => { const m = MENU.find(x => x.id == id); return `
+    <div class="item">
+      <div class="em"><img src="${m.img}" alt="${esc(m.name)}" loading="lazy" onerror="this.onerror=null;this.style.display='none'"></div>
+      <div><strong>${esc(m.name)}</strong><br><small>${money(m.price)} each</small>
+        <div class="qty"><button data-a="dec" data-id="${id}" aria-label="Decrease">−</button><span>${q}</span><button data-a="inc" data-id="${id}" aria-label="Increase">+</button></div></div>
+      <div style="text-align:right"><strong>${money(m.price * q)}</strong><br><button class="rm" data-a="rm" data-id="${id}">Remove</button></div>
+    </div>`; }).join("");
+}
+$("items").addEventListener("click", e => {
+  const b = e.target.closest("button[data-a]"); if (!b) return;
+  const id = b.dataset.id, a = b.dataset.a;
+  if (a === "inc") cart[id]++;
+  if (a === "dec" && --cart[id] <= 0) delete cart[id];
+  if (a === "rm") delete cart[id];
+  updateCart();
+});
+function openCart() { $("cart").classList.remove("hidden"); $("scrim").classList.remove("hidden"); }
+function closeCart() { $("cart").classList.add("hidden"); $("scrim").classList.add("hidden"); }
+$("openCart").addEventListener("click", openCart);
+$("closeCart").addEventListener("click", closeCart);
+$("scrim").addEventListener("click", closeCart);
+
+/* Checkout */
+$("checkout").addEventListener("click", () => {
+  closeCart();
+  const t = totals();
+  $("sheet").innerHTML = `
+    <h2>Confirm your order</h2>
+    <p style="color:var(--muted);margin-bottom:14px">Add a delivery address, then place your order.</p>
+    <label for="addr">Delivery address</label>
+    <textarea id="addr" rows="3" placeholder="House no., street, city"></textarea>
+    <div class="err" id="addrErr" role="alert"></div>
+    <div class="receipt"><div class="t"><span>Total to pay</span><span>${money(t.total)}</span></div></div>
+    <button class="btn" id="place">Place order</button>
+    <button class="link" id="cancel" style="width:100%;margin-top:6px">Back to menu</button>`;
+  $("modal").classList.remove("hidden");
+  $("cancel").onclick = () => $("modal").classList.add("hidden");
+  $("place").onclick = () => {
+    const addr = $("addr").value.trim();
+    if (addr.length < 6) { $("addrErr").textContent = "Enter a full delivery address."; return; }
+    const lines = Object.entries(cart).map(([id, q]) => { const m = MENU.find(x => x.id == id);
+      return `<div><span>${q} × ${esc(m.name)}</span><span>${money(m.price * q)}</span></div>`; }).join("");
+    const no = "SC-" + Math.floor(100000 + Math.random() * 900000);
+    $("sheet").innerHTML = `
+      <div class="tick">✓</div>
+      <h2>Order placed, ${esc(user)}!</h2>
+      <p style="color:var(--muted)">Order ${no} will arrive in about 30–40 minutes.</p>
+      <div class="receipt">${lines}
+        <div><span>Delivery</span><span>${t.del ? money(t.del) : "Free"}</span></div>
+        <div><span>Tax</span><span>${money(t.tax)}</span></div>
+        <div class="t"><span>Total</span><span>${money(t.total)}</span></div></div>
+      <p style="font-size:.9rem;margin-bottom:16px"><strong>Delivering to:</strong> ${esc(addr)}</p>
+      <button class="btn" id="done">Order again</button>`;
+    cart = {}; updateCart();
+    $("done").onclick = () => { $("modal").classList.add("hidden"); window.scrollTo({top:0}); };
+  };
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape") { closeCart(); $("modal").classList.add("hidden"); } });
+updateCart();
+</script>
+</body>
+</html>
